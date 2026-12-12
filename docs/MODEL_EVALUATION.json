@@ -1,0 +1,1721 @@
+{
+  "trainCount": 16,
+  "holdoutCount": 12,
+  "correct": 12,
+  "accuracy": 1,
+  "evaluations": [
+    {
+      "actual": "pool",
+      "predicted": "pool",
+      "neighborAgreement": 0.8,
+      "traceId": "18e20d91-1edf-4a58-807c-c2d94ce8a0d2"
+    },
+    {
+      "actual": "pool",
+      "predicted": "pool",
+      "neighborAgreement": 0.8,
+      "traceId": "c843ade0-b1d0-46ce-a7d6-4d2bbe6db302"
+    },
+    {
+      "actual": "pool",
+      "predicted": "pool",
+      "neighborAgreement": 0.8,
+      "traceId": "872ee99b-e73f-4434-a435-cb402c450f49"
+    },
+    {
+      "actual": "timeout",
+      "predicted": "timeout",
+      "neighborAgreement": 0.8,
+      "traceId": "dd9d7a45-db5d-4be4-96d7-a0d0dcb5376f"
+    },
+    {
+      "actual": "timeout",
+      "predicted": "timeout",
+      "neighborAgreement": 0.8,
+      "traceId": "75a7ec56-1bb5-4ca9-8d7e-f63b4731673e"
+    },
+    {
+      "actual": "timeout",
+      "predicted": "timeout",
+      "neighborAgreement": 0.8,
+      "traceId": "ca864511-b879-4077-9d07-ce5973a44cc2"
+    },
+    {
+      "actual": "inventory",
+      "predicted": "inventory",
+      "neighborAgreement": 0.8,
+      "traceId": "b7f99333-62dc-4409-9f19-8dbbd2018cf5"
+    },
+    {
+      "actual": "inventory",
+      "predicted": "inventory",
+      "neighborAgreement": 0.8,
+      "traceId": "7296cafc-2ef0-4863-9db1-63cd1baa10ed"
+    },
+    {
+      "actual": "inventory",
+      "predicted": "inventory",
+      "neighborAgreement": 0.8,
+      "traceId": "ebcaed46-bf74-46c0-a9c7-3387caff091b"
+    },
+    {
+      "actual": "logic",
+      "predicted": "logic",
+      "neighborAgreement": 0.8,
+      "traceId": "c2d6fa6e-31eb-45ec-bae0-ec3e3dca1609"
+    },
+    {
+      "actual": "logic",
+      "predicted": "logic",
+      "neighborAgreement": 0.8,
+      "traceId": "a8f9cf76-6bc8-4ff0-919c-f95bd035b3a2"
+    },
+    {
+      "actual": "logic",
+      "predicted": "logic",
+      "neighborAgreement": 0.8,
+      "traceId": "ae7992fa-0d50-41bc-bcf8-66795bf9eda0"
+    }
+  ],
+  "limitations": "Small held-out controlled lab observations, not production generalization. Neighbor agreement is not calibrated confidence.",
+  "raw": [
+    {
+      "split": "train",
+      "label": "pool",
+      "config": {
+        "pool": 1,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "database",
+        "code": "POOL_EXHAUSTED",
+        "traceId": "d18f3b5e-88fc-4757-a3f0-d0af74adb4d7",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0.3,
+            "duration": 34.4,
+            "status": 503,
+            "code": "POOL_EXHAUSTED",
+            "ok": false,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 1,
+            "requested": 6
+          }
+        ],
+        "latency": 56.1,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.564Z",
+        "request": {
+          "load": 6,
+          "quantity": 3,
+          "delay": 260
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "pool",
+      "config": {
+        "pool": 2,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "database",
+        "code": "POOL_EXHAUSTED",
+        "traceId": "3fdbed30-e30e-4f10-8944-74c757c958c4",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 15.1,
+            "status": 503,
+            "code": "POOL_EXHAUSTED",
+            "ok": false,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 2,
+            "requested": 7
+          }
+        ],
+        "latency": 17.3,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.583Z",
+        "request": {
+          "load": 7,
+          "quantity": 4,
+          "delay": 295
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "pool",
+      "config": {
+        "pool": 3,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "database",
+        "code": "POOL_EXHAUSTED",
+        "traceId": "ec18e566-aa16-4210-bd3f-d1d678e23c5a",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0.1,
+            "duration": 14.6,
+            "status": 503,
+            "code": "POOL_EXHAUSTED",
+            "ok": false,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 3,
+            "requested": 8
+          }
+        ],
+        "latency": 16.3,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.604Z",
+        "request": {
+          "load": 8,
+          "quantity": 3,
+          "delay": 330
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "pool",
+      "config": {
+        "pool": 4,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "database",
+        "code": "POOL_EXHAUSTED",
+        "traceId": "e734f1c0-60f9-45dd-a3b6-ecae57da9297",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 17.2,
+            "status": 503,
+            "code": "POOL_EXHAUSTED",
+            "ok": false,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 4,
+            "requested": 6
+          }
+        ],
+        "latency": 19.1,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.625Z",
+        "request": {
+          "load": 6,
+          "quantity": 4,
+          "delay": 365
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "pool",
+      "config": {
+        "pool": 2,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "database",
+        "code": "POOL_EXHAUSTED",
+        "traceId": "18e20d91-1edf-4a58-807c-c2d94ce8a0d2",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 14.6,
+            "status": 503,
+            "code": "POOL_EXHAUSTED",
+            "ok": false,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 2,
+            "requested": 6
+          }
+        ],
+        "latency": 16.4,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.642Z",
+        "request": {
+          "load": 6,
+          "quantity": 3,
+          "delay": 280
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "pool",
+      "config": {
+        "pool": 3,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "database",
+        "code": "POOL_EXHAUSTED",
+        "traceId": "c843ade0-b1d0-46ce-a7d6-4d2bbe6db302",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 14.5,
+            "status": 503,
+            "code": "POOL_EXHAUSTED",
+            "ok": false,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 3,
+            "requested": 7
+          }
+        ],
+        "latency": 15.9,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.658Z",
+        "request": {
+          "load": 7,
+          "quantity": 4,
+          "delay": 305
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "pool",
+      "config": {
+        "pool": 5,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "database",
+        "code": "POOL_EXHAUSTED",
+        "traceId": "872ee99b-e73f-4434-a435-cb402c450f49",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 14.5,
+            "status": 503,
+            "code": "POOL_EXHAUSTED",
+            "ok": false,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 5,
+            "requested": 8
+          }
+        ],
+        "latency": 17.3,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.677Z",
+        "request": {
+          "load": 8,
+          "quantity": 3,
+          "delay": 330
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "timeout",
+      "config": {
+        "pool": 12,
+        "timeout": 55,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "payments",
+        "code": "GATEWAY_TIMEOUT",
+        "traceId": "2470f775-d0e6-4ca2-a614-8600516d1146",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 14.6,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 6
+          },
+          {
+            "service": "payments",
+            "start": 14.7,
+            "duration": 57.6,
+            "status": 0,
+            "code": "GATEWAY_TIMEOUT",
+            "ok": false,
+            "pid": null,
+            "sqlExecuted": false
+          }
+        ],
+        "latency": 74.5,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.754Z",
+        "request": {
+          "load": 6,
+          "quantity": 3,
+          "delay": 260
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "timeout",
+      "config": {
+        "pool": 12,
+        "timeout": 80,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "payments",
+        "code": "GATEWAY_TIMEOUT",
+        "traceId": "ac95479d-1e50-4de7-baf0-5394491666a2",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 14.7,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 7
+          },
+          {
+            "service": "payments",
+            "start": 14.7,
+            "duration": 81.1,
+            "status": 0,
+            "code": "GATEWAY_TIMEOUT",
+            "ok": false,
+            "pid": null,
+            "sqlExecuted": false
+          }
+        ],
+        "latency": 98.5,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.854Z",
+        "request": {
+          "load": 7,
+          "quantity": 4,
+          "delay": 295
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "timeout",
+      "config": {
+        "pool": 12,
+        "timeout": 100,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "payments",
+        "code": "GATEWAY_TIMEOUT",
+        "traceId": "1cbc752d-ba6e-4e1c-bcd8-7aa2b68bc852",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 14.2,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 8
+          },
+          {
+            "service": "payments",
+            "start": 14.2,
+            "duration": 101.1,
+            "status": 0,
+            "code": "GATEWAY_TIMEOUT",
+            "ok": false,
+            "pid": null,
+            "sqlExecuted": false
+          }
+        ],
+        "latency": 117.4,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:05.973Z",
+        "request": {
+          "load": 8,
+          "quantity": 3,
+          "delay": 330
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "timeout",
+      "config": {
+        "pool": 12,
+        "timeout": 140,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "payments",
+        "code": "GATEWAY_TIMEOUT",
+        "traceId": "80bb0793-c220-4cbc-8341-78503b2730ab",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.3,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 6
+          },
+          {
+            "service": "payments",
+            "start": 13.3,
+            "duration": 140,
+            "status": 0,
+            "code": "GATEWAY_TIMEOUT",
+            "ok": false,
+            "pid": null,
+            "sqlExecuted": false
+          }
+        ],
+        "latency": 154.7,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:06.130Z",
+        "request": {
+          "load": 6,
+          "quantity": 4,
+          "delay": 365
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "timeout",
+      "config": {
+        "pool": 12,
+        "timeout": 65,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "payments",
+        "code": "GATEWAY_TIMEOUT",
+        "traceId": "dd9d7a45-db5d-4be4-96d7-a0d0dcb5376f",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.3,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 6
+          },
+          {
+            "service": "payments",
+            "start": 13.3,
+            "duration": 66.4,
+            "status": 0,
+            "code": "GATEWAY_TIMEOUT",
+            "ok": false,
+            "pid": null,
+            "sqlExecuted": false
+          }
+        ],
+        "latency": 81,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:06.212Z",
+        "request": {
+          "load": 6,
+          "quantity": 3,
+          "delay": 280
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "timeout",
+      "config": {
+        "pool": 12,
+        "timeout": 115,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "payments",
+        "code": "GATEWAY_TIMEOUT",
+        "traceId": "75a7ec56-1bb5-4ca9-8d7e-f63b4731673e",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.3,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 7
+          },
+          {
+            "service": "payments",
+            "start": 13.4,
+            "duration": 115.6,
+            "status": 0,
+            "code": "GATEWAY_TIMEOUT",
+            "ok": false,
+            "pid": null,
+            "sqlExecuted": false
+          }
+        ],
+        "latency": 130.3,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:06.343Z",
+        "request": {
+          "load": 7,
+          "quantity": 4,
+          "delay": 305
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "timeout",
+      "config": {
+        "pool": 12,
+        "timeout": 165,
+        "inventory": 20,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "payments",
+        "code": "GATEWAY_TIMEOUT",
+        "traceId": "ca864511-b879-4077-9d07-ce5973a44cc2",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.3,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 8
+          },
+          {
+            "service": "payments",
+            "start": 13.3,
+            "duration": 166.6,
+            "status": 0,
+            "code": "GATEWAY_TIMEOUT",
+            "ok": false,
+            "pid": null,
+            "sqlExecuted": false
+          }
+        ],
+        "latency": 181.6,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:06.526Z",
+        "request": {
+          "load": 8,
+          "quantity": 3,
+          "delay": 330
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "inventory",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 1,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "84b76f22-8521-49b0-abbd-4057adfbb741",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.1,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 6
+          },
+          {
+            "service": "payments",
+            "start": 13.2,
+            "duration": 263.2,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 276.3,
+            "duration": 14.4,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 1,
+            "requested": 3
+          }
+        ],
+        "latency": 292,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:06.819Z",
+        "request": {
+          "load": 6,
+          "quantity": 3,
+          "delay": 260
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "inventory",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 2,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "f5baef71-494f-41bc-8c38-376749e1e382",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 7
+          },
+          {
+            "service": "payments",
+            "start": 13,
+            "duration": 297.7,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 310.7,
+            "duration": 9.7,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 2,
+            "requested": 4
+          }
+        ],
+        "latency": 322.1,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:07.142Z",
+        "request": {
+          "load": 7,
+          "quantity": 4,
+          "delay": 295
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "inventory",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 2,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "647a97a3-abeb-4bcc-b73a-818853d7449f",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.4,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 8
+          },
+          {
+            "service": "payments",
+            "start": 13.4,
+            "duration": 332.1,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 345.5,
+            "duration": 9.8,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 2,
+            "requested": 3
+          }
+        ],
+        "latency": 357.2,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:07.500Z",
+        "request": {
+          "load": 8,
+          "quantity": 3,
+          "delay": 330
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "inventory",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 1,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "29defc84-e282-4c08-b4cc-13c839d9964c",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.3,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 6
+          },
+          {
+            "service": "payments",
+            "start": 13.3,
+            "duration": 367,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 380.3,
+            "duration": 9.7,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 1,
+            "requested": 4
+          }
+        ],
+        "latency": 391.7,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:07.893Z",
+        "request": {
+          "load": 6,
+          "quantity": 4,
+          "delay": 365
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "inventory",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 1,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "b7f99333-62dc-4409-9f19-8dbbd2018cf5",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.4,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 6
+          },
+          {
+            "service": "payments",
+            "start": 13.4,
+            "duration": 282.2,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 295.6,
+            "duration": 9.7,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 1,
+            "requested": 3
+          }
+        ],
+        "latency": 306.5,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:08.200Z",
+        "request": {
+          "load": 6,
+          "quantity": 3,
+          "delay": 280
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "inventory",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 2,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "7296cafc-2ef0-4863-9db1-63cd1baa10ed",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.7,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 7
+          },
+          {
+            "service": "payments",
+            "start": 13.7,
+            "duration": 307.4,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 321.1,
+            "duration": 9.5,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 2,
+            "requested": 4
+          }
+        ],
+        "latency": 331.8,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:08.533Z",
+        "request": {
+          "load": 7,
+          "quantity": 4,
+          "delay": 305
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "inventory",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 1,
+        "comparison": ">="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "ebcaed46-bf74-46c0-a9c7-3387caff091b",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 8
+          },
+          {
+            "service": "payments",
+            "start": 13,
+            "duration": 331.9,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 344.9,
+            "duration": 9.5,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 1,
+            "requested": 3
+          }
+        ],
+        "latency": 355.5,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:08.889Z",
+        "request": {
+          "load": 8,
+          "quantity": 3,
+          "delay": 330
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "logic",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": "<="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "a7c8b1e6-663c-42d5-be62-47968791a0d7",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.1,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 6
+          },
+          {
+            "service": "payments",
+            "start": 13.1,
+            "duration": 262,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 275.1,
+            "duration": 9.8,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 20,
+            "requested": 3
+          }
+        ],
+        "latency": 286.1,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:09.176Z",
+        "request": {
+          "load": 6,
+          "quantity": 3,
+          "delay": 260
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "logic",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": "<"
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "89a7849f-a764-4c7a-9679-2756e79de22b",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 14.3,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 7
+          },
+          {
+            "service": "payments",
+            "start": 14.3,
+            "duration": 295.9,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 310.2,
+            "duration": 8.5,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 20,
+            "requested": 4
+          }
+        ],
+        "latency": 319.9,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:09.497Z",
+        "request": {
+          "load": 7,
+          "quantity": 4,
+          "delay": 295
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "logic",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": "<="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "6658f7b9-ef24-4beb-b711-56ea17729e9e",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.2,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 8
+          },
+          {
+            "service": "payments",
+            "start": 13.2,
+            "duration": 332.1,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 345.4,
+            "duration": 9.9,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 20,
+            "requested": 3
+          }
+        ],
+        "latency": 356.4,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:09.854Z",
+        "request": {
+          "load": 8,
+          "quantity": 3,
+          "delay": 330
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "train",
+      "label": "logic",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": "<"
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "9a0cbcfd-a7df-4303-90a9-5e060aa4577c",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.4,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 6
+          },
+          {
+            "service": "payments",
+            "start": 13.4,
+            "duration": 367,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 380.5,
+            "duration": 9.4,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 20,
+            "requested": 4
+          }
+        ],
+        "latency": 390.9,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:10.246Z",
+        "request": {
+          "load": 6,
+          "quantity": 4,
+          "delay": 365
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "logic",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": "<"
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "c2d6fa6e-31eb-45ec-bae0-ec3e3dca1609",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.5,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 6
+          },
+          {
+            "service": "payments",
+            "start": 13.5,
+            "duration": 281.8,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 295.3,
+            "duration": 9.3,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 20,
+            "requested": 3
+          }
+        ],
+        "latency": 305.6,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:10.551Z",
+        "request": {
+          "load": 6,
+          "quantity": 3,
+          "delay": 280
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "logic",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": "<="
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "a8f9cf76-6bc8-4ff0-919c-f95bd035b3a2",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.1,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 7
+          },
+          {
+            "service": "payments",
+            "start": 13.1,
+            "duration": 306.9,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 320,
+            "duration": 9.5,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 20,
+            "requested": 4
+          }
+        ],
+        "latency": 330.7,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:10.883Z",
+        "request": {
+          "load": 7,
+          "quantity": 4,
+          "delay": 305
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "label": "logic",
+      "config": {
+        "pool": 12,
+        "timeout": 900,
+        "inventory": 20,
+        "comparison": "<"
+      },
+      "trace": {
+        "ok": false,
+        "service": "inventory",
+        "code": "CAPACITY_EXCEEDED",
+        "traceId": "ae7992fa-0d50-41bc-bcf8-66795bf9eda0",
+        "spans": [
+          {
+            "service": "database",
+            "start": 0,
+            "duration": 13.5,
+            "status": 200,
+            "code": "DB_READY",
+            "ok": true,
+            "pid": 15,
+            "sqlExecuted": true,
+            "available": 12,
+            "requested": 8
+          },
+          {
+            "service": "payments",
+            "start": 13.5,
+            "duration": 332,
+            "status": 200,
+            "code": "PAYMENT_AUTHORIZED",
+            "ok": true,
+            "pid": 16,
+            "sqlExecuted": false
+          },
+          {
+            "service": "inventory",
+            "start": 345.6,
+            "duration": 9.4,
+            "status": 409,
+            "code": "CAPACITY_EXCEEDED",
+            "ok": false,
+            "pid": 17,
+            "sqlExecuted": true,
+            "available": 20,
+            "requested": 3
+          }
+        ],
+        "latency": 356.4,
+        "pid": 39,
+        "httpStatus": 503,
+        "time": "2026-12-12T07:05:11.240Z",
+        "request": {
+          "load": 8,
+          "quantity": 3,
+          "delay": 330
+        },
+        "processes": {
+          "payments": 16,
+          "inventory": 17,
+          "database": 15,
+          "gateway": 39
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Sent measured external request {
+  service: 'external-example',
+  status: 200,
+  durationMs: 63.29,
+  traceId: '600b6838-bfac-48d3-910e-c521df8ae55c'
+}
+Sent measured external request {
+  service: 'external-example',
+  status: 503,
+  durationMs: 41.67,
+  traceId: '7f6a6563-0fe6-4678-b386-9228998f8b23'
+}
+Sent measured external request {
+  service: 'external-example',
+  status: 200,
+  durationMs: 42.15,
+  traceId: '4cf13106-b394-426b-9e33-288b956ab498'
+}
+Server received 3 external traces: 200, 503, 200

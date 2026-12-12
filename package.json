@@ -1,0 +1,16 @@
+{
+  "name": "sentinel-ai",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "train": "node train-model.mjs",
+    "benchmark": "node benchmark.mjs",
+    "telemetry-demo": "node telemetry-demo.mjs"
+  }
+}

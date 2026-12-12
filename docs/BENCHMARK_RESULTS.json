@@ -1,0 +1,775 @@
+{
+  "generatedAt": "2026-12-12T07:07:05.823Z",
+  "node": "v24.24.0",
+  "environment": "controlled local HTTP service cluster; real monotonic timings; not production traffic",
+  "results": [
+    {
+      "scenario": "pool",
+      "title": "Database pool exhaustion",
+      "baselinePassed": 0,
+      "candidatePassed": 6,
+      "total": 6,
+      "sourceHash": "56c81381ab8adb796f71468e53d481138ba2d41ff65fd5ac390bc42126409925",
+      "before": [
+        {
+          "name": "Standard checkout",
+          "passed": false,
+          "expected": "accept",
+          "code": "POOL_EXHAUSTED",
+          "latency": 61.1,
+          "traceId": "5ca254d1-e1de-49e8-a6b1-67e3f41e1c61",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 17,
+            "inventory": 18,
+            "database": 16,
+            "gateway": 40
+          }
+        },
+        {
+          "name": "Peak concurrency demand",
+          "passed": false,
+          "expected": "accept",
+          "code": "POOL_EXHAUSTED",
+          "latency": 56.1,
+          "traceId": "57398cb4-f2f5-408f-8be2-6407e11ea9fd",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 17,
+            "inventory": 18,
+            "database": 16,
+            "gateway": 40
+          }
+        },
+        {
+          "name": "Slow gateway",
+          "passed": false,
+          "expected": "accept",
+          "code": "POOL_EXHAUSTED",
+          "latency": 55.8,
+          "traceId": "10a61ade-8957-4d53-a873-87ab21699fd3",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 17,
+            "inventory": 18,
+            "database": 16,
+            "gateway": 40
+          }
+        },
+        {
+          "name": "Bulk order",
+          "passed": false,
+          "expected": "accept",
+          "code": "POOL_EXHAUSTED",
+          "latency": 55.8,
+          "traceId": "e9190f4e-365b-4970-865f-030186b7d0aa",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 17,
+            "inventory": 18,
+            "database": 16,
+            "gateway": 40
+          }
+        },
+        {
+          "name": "Exact capacity boundary",
+          "passed": false,
+          "expected": "accept",
+          "code": "POOL_EXHAUSTED",
+          "latency": 55.8,
+          "traceId": "ab6ea8b1-3697-4dea-8835-a1d7161f698c",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 17,
+            "inventory": 18,
+            "database": 16,
+            "gateway": 40
+          }
+        },
+        {
+          "name": "Reject excess demand",
+          "passed": false,
+          "expected": "reject",
+          "code": "POOL_EXHAUSTED",
+          "latency": 55.5,
+          "traceId": "fe06a717-22bd-4262-ab0a-38db5911a54e",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 17,
+            "inventory": 18,
+            "database": 16,
+            "gateway": 40
+          }
+        }
+      ],
+      "after": [
+        {
+          "name": "Standard checkout",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 394.5,
+          "traceId": "4120e799-527c-43bc-9a74-93431f25c9eb",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 49,
+            "inventory": 50,
+            "database": 48,
+            "gateway": 72
+          }
+        },
+        {
+          "name": "Peak concurrency demand",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 394.2,
+          "traceId": "af0ccd5c-6f4e-40c2-9596-16f4d52e976a",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 49,
+            "inventory": 50,
+            "database": 48,
+            "gateway": 72
+          }
+        },
+        {
+          "name": "Slow gateway",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 709.9,
+          "traceId": "8a1e0d08-a31f-4e9f-b2ef-7b5e4d117a1b",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 49,
+            "inventory": 50,
+            "database": 48,
+            "gateway": 72
+          }
+        },
+        {
+          "name": "Bulk order",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 393.8,
+          "traceId": "9045cca2-8230-4120-b78a-6f4932984b88",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 49,
+            "inventory": 50,
+            "database": 48,
+            "gateway": 72
+          }
+        },
+        {
+          "name": "Exact capacity boundary",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 393.8,
+          "traceId": "15545aff-f22f-4fbf-a7d3-87de15dad234",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 49,
+            "inventory": 50,
+            "database": 48,
+            "gateway": 72
+          }
+        },
+        {
+          "name": "Reject excess demand",
+          "passed": true,
+          "expected": "reject",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 395.3,
+          "traceId": "3b114806-f8d0-4e91-8078-4d56526949eb",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 49,
+            "inventory": 50,
+            "database": 48,
+            "gateway": 72
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "timeout",
+      "title": "Payment gateway timeout",
+      "baselinePassed": 0,
+      "candidatePassed": 6,
+      "total": 6,
+      "sourceHash": "56c81381ab8adb796f71468e53d481138ba2d41ff65fd5ac390bc42126409925",
+      "before": [
+        {
+          "name": "Standard checkout",
+          "passed": false,
+          "expected": "accept",
+          "code": "GATEWAY_TIMEOUT",
+          "latency": 144.9,
+          "traceId": "587c5c1a-f808-45c2-8958-cc502568c1fe",
+          "httpStatus": 503,
+          "processes": {
+            "database": 80,
+            "inventory": 82,
+            "payments": 81,
+            "gateway": 104
+          }
+        },
+        {
+          "name": "Peak concurrency demand",
+          "passed": false,
+          "expected": "accept",
+          "code": "GATEWAY_TIMEOUT",
+          "latency": 146,
+          "traceId": "d5670f54-5c6b-4510-b707-6f4e8f330957",
+          "httpStatus": 503,
+          "processes": {
+            "database": 80,
+            "inventory": 82,
+            "payments": 81,
+            "gateway": 104
+          }
+        },
+        {
+          "name": "Slow gateway",
+          "passed": false,
+          "expected": "accept",
+          "code": "GATEWAY_TIMEOUT",
+          "latency": 146.4,
+          "traceId": "502124f9-2e04-4465-83d4-5710f846ecd9",
+          "httpStatus": 503,
+          "processes": {
+            "database": 80,
+            "inventory": 82,
+            "payments": 81,
+            "gateway": 104
+          }
+        },
+        {
+          "name": "Bulk order",
+          "passed": false,
+          "expected": "accept",
+          "code": "GATEWAY_TIMEOUT",
+          "latency": 147,
+          "traceId": "77cb71d7-ef0d-4f99-b488-4fafd9d73e23",
+          "httpStatus": 503,
+          "processes": {
+            "database": 80,
+            "inventory": 82,
+            "payments": 81,
+            "gateway": 104
+          }
+        },
+        {
+          "name": "Exact capacity boundary",
+          "passed": false,
+          "expected": "accept",
+          "code": "GATEWAY_TIMEOUT",
+          "latency": 147.6,
+          "traceId": "cf092f32-60ce-4098-9d8f-38a5643f64fa",
+          "httpStatus": 503,
+          "processes": {
+            "database": 80,
+            "inventory": 82,
+            "payments": 81,
+            "gateway": 104
+          }
+        },
+        {
+          "name": "Reject excess demand",
+          "passed": false,
+          "expected": "reject",
+          "code": "GATEWAY_TIMEOUT",
+          "latency": 149.1,
+          "traceId": "5284ee1d-55b0-44b8-b30c-469fbab58d9d",
+          "httpStatus": 503,
+          "processes": {
+            "database": 80,
+            "inventory": 82,
+            "payments": 81,
+            "gateway": 104
+          }
+        }
+      ],
+      "after": [
+        {
+          "name": "Standard checkout",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 383.9,
+          "traceId": "d37d0f03-f7a0-4737-b6a1-937116d60ad2",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 113,
+            "inventory": 114,
+            "database": 112,
+            "gateway": 136
+          }
+        },
+        {
+          "name": "Peak concurrency demand",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 384.9,
+          "traceId": "6b459b54-b52a-4c19-86ba-9c61c04760f1",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 113,
+            "inventory": 114,
+            "database": 112,
+            "gateway": 136
+          }
+        },
+        {
+          "name": "Slow gateway",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 704.7,
+          "traceId": "e4275a02-deb6-43ba-88d0-2cfd9e9de4fa",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 113,
+            "inventory": 114,
+            "database": 112,
+            "gateway": 136
+          }
+        },
+        {
+          "name": "Bulk order",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 384.9,
+          "traceId": "85d44f46-ea7d-456e-afed-3f022f553bf2",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 113,
+            "inventory": 114,
+            "database": 112,
+            "gateway": 136
+          }
+        },
+        {
+          "name": "Exact capacity boundary",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 385.4,
+          "traceId": "72e8d04a-77fc-40ac-8161-08465865a3ae",
+          "httpStatus": 200,
+          "processes": {
+            "payments": 113,
+            "inventory": 114,
+            "database": 112,
+            "gateway": 136
+          }
+        },
+        {
+          "name": "Reject excess demand",
+          "passed": true,
+          "expected": "reject",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 385.8,
+          "traceId": "81b4b528-43d9-449f-a2e5-b4915f92f00b",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 113,
+            "inventory": 114,
+            "database": 112,
+            "gateway": 136
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "logic",
+      "title": "Inventory comparison bug",
+      "baselinePassed": 1,
+      "candidatePassed": 6,
+      "total": 6,
+      "sourceHash": "56c81381ab8adb796f71468e53d481138ba2d41ff65fd5ac390bc42126409925",
+      "before": [
+        {
+          "name": "Standard checkout",
+          "passed": false,
+          "expected": "accept",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 383.1,
+          "traceId": "b24a894a-46cc-4aaf-9121-ed2636493189",
+          "httpStatus": 503,
+          "processes": {
+            "database": 144,
+            "payments": 145,
+            "inventory": 146,
+            "gateway": 168
+          }
+        },
+        {
+          "name": "Peak concurrency demand",
+          "passed": false,
+          "expected": "accept",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 384.5,
+          "traceId": "0f66f70b-bf2d-48c6-98cc-4e6a374492aa",
+          "httpStatus": 503,
+          "processes": {
+            "database": 144,
+            "payments": 145,
+            "inventory": 146,
+            "gateway": 168
+          }
+        },
+        {
+          "name": "Slow gateway",
+          "passed": false,
+          "expected": "accept",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 704,
+          "traceId": "4e9baf23-7180-44ed-9d57-dd17a58d716b",
+          "httpStatus": 503,
+          "processes": {
+            "database": 144,
+            "payments": 145,
+            "inventory": 146,
+            "gateway": 168
+          }
+        },
+        {
+          "name": "Bulk order",
+          "passed": false,
+          "expected": "accept",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 384.7,
+          "traceId": "f722ca32-863c-44b6-9ef4-8534eaa31d83",
+          "httpStatus": 503,
+          "processes": {
+            "database": 144,
+            "payments": 145,
+            "inventory": 146,
+            "gateway": 168
+          }
+        },
+        {
+          "name": "Exact capacity boundary",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 384.9,
+          "traceId": "60da9b23-6807-4900-a240-c9b411c911e3",
+          "httpStatus": 200,
+          "processes": {
+            "database": 144,
+            "payments": 145,
+            "inventory": 146,
+            "gateway": 168
+          }
+        },
+        {
+          "name": "Reject excess demand",
+          "passed": false,
+          "expected": "reject",
+          "code": "ORDER_ACCEPTED",
+          "latency": 385,
+          "traceId": "0a5e596a-ea40-4d36-b616-696b17b646d1",
+          "httpStatus": 200,
+          "processes": {
+            "database": 144,
+            "payments": 145,
+            "inventory": 146,
+            "gateway": 168
+          }
+        }
+      ],
+      "after": [
+        {
+          "name": "Standard checkout",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 392.2,
+          "traceId": "b1773086-5f81-48d2-a8af-63bb2f949a5a",
+          "httpStatus": 200,
+          "processes": {
+            "database": 176,
+            "inventory": 178,
+            "payments": 177,
+            "gateway": 200
+          }
+        },
+        {
+          "name": "Peak concurrency demand",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 392.6,
+          "traceId": "1b9a82a6-7713-476e-9a55-8995e7e4cead",
+          "httpStatus": 200,
+          "processes": {
+            "database": 176,
+            "inventory": 178,
+            "payments": 177,
+            "gateway": 200
+          }
+        },
+        {
+          "name": "Slow gateway",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 713.7,
+          "traceId": "5491aeab-2cba-4cc6-874b-c36758f76de6",
+          "httpStatus": 200,
+          "processes": {
+            "database": 176,
+            "inventory": 178,
+            "payments": 177,
+            "gateway": 200
+          }
+        },
+        {
+          "name": "Bulk order",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 393.1,
+          "traceId": "9add1a3d-5bb4-464a-8db4-69b7f743b1c2",
+          "httpStatus": 200,
+          "processes": {
+            "database": 176,
+            "inventory": 178,
+            "payments": 177,
+            "gateway": 200
+          }
+        },
+        {
+          "name": "Exact capacity boundary",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 394.5,
+          "traceId": "e43b0bf6-b63a-4522-83ed-1c160bdc6b72",
+          "httpStatus": 200,
+          "processes": {
+            "database": 176,
+            "inventory": 178,
+            "payments": 177,
+            "gateway": 200
+          }
+        },
+        {
+          "name": "Reject excess demand",
+          "passed": true,
+          "expected": "reject",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 394.8,
+          "traceId": "5bf2d511-10cd-4922-ac90-118c20773c06",
+          "httpStatus": 503,
+          "processes": {
+            "database": 176,
+            "inventory": 178,
+            "payments": 177,
+            "gateway": 200
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "inventory",
+      "title": "Inventory capacity regression",
+      "baselinePassed": 1,
+      "candidatePassed": 6,
+      "total": 6,
+      "sourceHash": "56c81381ab8adb796f71468e53d481138ba2d41ff65fd5ac390bc42126409925",
+      "before": [
+        {
+          "name": "Standard checkout",
+          "passed": false,
+          "expected": "accept",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 381,
+          "traceId": "e3ac4156-2d3a-4fd8-9e1b-ebe33ff51b11",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 209,
+            "inventory": 210,
+            "database": 208,
+            "gateway": 232
+          }
+        },
+        {
+          "name": "Peak concurrency demand",
+          "passed": false,
+          "expected": "accept",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 381.9,
+          "traceId": "40217687-6484-4068-a060-2b7d1979a2bb",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 209,
+            "inventory": 210,
+            "database": 208,
+            "gateway": 232
+          }
+        },
+        {
+          "name": "Slow gateway",
+          "passed": false,
+          "expected": "accept",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 702.6,
+          "traceId": "e0ea3428-5e17-4e0a-98a3-7977594f8513",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 209,
+            "inventory": 210,
+            "database": 208,
+            "gateway": 232
+          }
+        },
+        {
+          "name": "Bulk order",
+          "passed": false,
+          "expected": "accept",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 382.1,
+          "traceId": "d3988840-4fef-4988-a9eb-677fb25d0cf8",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 209,
+            "inventory": 210,
+            "database": 208,
+            "gateway": 232
+          }
+        },
+        {
+          "name": "Exact capacity boundary",
+          "passed": false,
+          "expected": "accept",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 382.4,
+          "traceId": "1e45565c-4742-451b-a9fa-9f51142e6ab8",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 209,
+            "inventory": 210,
+            "database": 208,
+            "gateway": 232
+          }
+        },
+        {
+          "name": "Reject excess demand",
+          "passed": true,
+          "expected": "reject",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 382.7,
+          "traceId": "93b22289-0ab3-4e14-9e06-a65b24ef5eb5",
+          "httpStatus": 503,
+          "processes": {
+            "payments": 209,
+            "inventory": 210,
+            "database": 208,
+            "gateway": 232
+          }
+        }
+      ],
+      "after": [
+        {
+          "name": "Standard checkout",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 386.8,
+          "traceId": "624d1fc4-0b3e-486e-bdaf-a733945d02c2",
+          "httpStatus": 200,
+          "processes": {
+            "inventory": 242,
+            "database": 240,
+            "payments": 241,
+            "gateway": 264
+          }
+        },
+        {
+          "name": "Peak concurrency demand",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 387.8,
+          "traceId": "1bd004a3-5bda-4ce0-8851-b7f039cc9303",
+          "httpStatus": 200,
+          "processes": {
+            "inventory": 242,
+            "database": 240,
+            "payments": 241,
+            "gateway": 264
+          }
+        },
+        {
+          "name": "Slow gateway",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 707.9,
+          "traceId": "500e5e0c-2173-40bc-8477-bb8d328dba62",
+          "httpStatus": 200,
+          "processes": {
+            "inventory": 242,
+            "database": 240,
+            "payments": 241,
+            "gateway": 264
+          }
+        },
+        {
+          "name": "Bulk order",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 387.8,
+          "traceId": "3636ab26-0c02-4c57-9854-21dfbcf6c45f",
+          "httpStatus": 200,
+          "processes": {
+            "inventory": 242,
+            "database": 240,
+            "payments": 241,
+            "gateway": 264
+          }
+        },
+        {
+          "name": "Exact capacity boundary",
+          "passed": true,
+          "expected": "accept",
+          "code": "ORDER_ACCEPTED",
+          "latency": 388,
+          "traceId": "dd23378d-5607-44bf-962c-91cac30a35a9",
+          "httpStatus": 200,
+          "processes": {
+            "inventory": 242,
+            "database": 240,
+            "payments": 241,
+            "gateway": 264
+          }
+        },
+        {
+          "name": "Reject excess demand",
+          "passed": true,
+          "expected": "reject",
+          "code": "CAPACITY_EXCEEDED",
+          "latency": 388.4,
+          "traceId": "07650a9b-b826-429d-abff-75b43a68a6da",
+          "httpStatus": 503,
+          "processes": {
+            "inventory": 242,
+            "database": 240,
+            "payments": 241,
+            "gateway": 264
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sentinel-ai@3.1.0 test
+> node --test test/*.test.mjs
+
+✔ HTTP complete incident lifecycle and authentication (13312.463524ms)
+✔ trained classifier reproduces held-out evaluation without looking at incident label (12.598349ms)
+✔ real service processes expose distinct PIDs and SQLite-backed query evidence (837.968957ms)
+✔ local classifier diagnoses a fresh measured fault and returns a guarded proposal (1125.669242ms)
+✔ healthy config passes all four cases (1.277085ms)
+✔ pool fault detected, proposal restores suite (1.919533ms)
+✔ timeout fault detected, proposal restores suite (0.284524ms)
+✔ logic fault detected, proposal restores suite (0.265836ms)
+✔ inventory fault detected, proposal restores suite (0.235191ms)
+✔ rejects out-of-bounds and unrelated patches (0.403492ms)
+✔ rejects duplicate active incident (0.226669ms)
+✔ OpenAI adapter protocol contract with explicit test stub (4.425996ms)
+✔ Ollama local model adapter contract with stub and unsafe patch rejection (1.125268ms)
+✔ GitHub read-only metadata and source preview contract with stub (1.838332ms)
+✔ source generation rejects executable injection (1.431466ms)
+✔ candidate hash and literal one-line source diff (2.207843ms)
+✔ HTTP regression suite accepts exact boundary and rejects excess (1126.986583ms)
+✔ strict greater-than repair fails boundary even when ordinary probe passes (1015.545835ms)
+✔ failed real HTTP canary restores previous source and prevents false recovery (2249.80904ms)
+✔ dashboard rendering contract for detected, investigated, verified, resolved states (DOM stub, not visual browser) (3209.035973ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13484.365813
